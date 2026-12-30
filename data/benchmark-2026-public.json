@@ -1,0 +1,3888 @@
+{
+  "benchmark": "CharaFlow 2026 Multi-Angle Character Consistency Benchmark",
+  "method": {
+    "scoring": "Commercial-safe MediaPipe Face Landmarker (Apache-2.0) geometric alignment on single portraits + dual-AI blinded rubric (Gemini + GPT) on 4-item handoff checklist",
+    "disclosure": "Automated + dual-AI blinded evaluation (not large-scale human crowd rating). End-to-end API latency intentionally excluded from rankings because gateway routing and queue variance do not reflect intrinsic model speed.",
+    "stage1_matrix": "4 fictional adult characters x 5 models x 3 tasks (60 requests)",
+    "stage2_drift_control": "2 characters (arthur, hana) x 2 models (NB 2.1, GPT 2.6 Flare) x 2 counterbalanced rounds (8 paired trajectories; shared F1 reported once, not double-counted)"
+  },
+  "stage1_summary": [
+    {
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "retail_cr_per_fr": 10,
+      "attempted": 12,
+      "succeeded": 12,
+      "safety_blocked": 0,
+      "budget_rejected": 0,
+      "tech_failed": 0,
+      "rated_both": 12,
+      "dual_pass": 0,
+      "dual_pass_rate": 0.0,
+      "disagreements": 6,
+      "gemini_verdicts": {
+        "Minor Drift": 8,
+        "Pass": 3,
+        "Fail": 1
+      },
+      "gpt_verdicts": {
+        "Pass": 3,
+        "Minor Drift": 8,
+        "Fail": 1
+      },
+      "geom_portrait_mean_100": 94.6,
+      "geom_portrait_n": 4,
+      "geom_portrait_na_or_steep": 0,
+      "by_task": {
+        "expressions": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 1,
+          "gpt_pass": 1,
+          "gem_minor": 2,
+          "gpt_minor": 2,
+          "gem_fail": 1,
+          "gpt_fail": 1
+        },
+        "outfit_scene": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 0,
+          "gpt_pass": 1,
+          "gem_minor": 4,
+          "gpt_minor": 3,
+          "gem_fail": 0,
+          "gpt_fail": 0
+        },
+        "turnaround": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 2,
+          "gpt_pass": 1,
+          "gem_minor": 2,
+          "gpt_minor": 3,
+          "gem_fail": 0,
+          "gpt_fail": 0
+        }
+      }
+    },
+    {
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "retail_cr_per_fr": 15,
+      "attempted": 12,
+      "succeeded": 12,
+      "safety_blocked": 0,
+      "budget_rejected": 0,
+      "tech_failed": 0,
+      "rated_both": 12,
+      "dual_pass": 2,
+      "dual_pass_rate": 0.167,
+      "disagreements": 7,
+      "gemini_verdicts": {
+        "Minor Drift": 8,
+        "Pass": 4
+      },
+      "gpt_verdicts": {
+        "Pass": 7,
+        "Minor Drift": 4,
+        "Fail": 1
+      },
+      "geom_portrait_mean_100": 97.4,
+      "geom_portrait_n": 4,
+      "geom_portrait_na_or_steep": 0,
+      "by_task": {
+        "expressions": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 1,
+          "gpt_pass": 1,
+          "gem_minor": 3,
+          "gpt_minor": 2,
+          "gem_fail": 0,
+          "gpt_fail": 1
+        },
+        "outfit_scene": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 2,
+          "gem_pass": 2,
+          "gpt_pass": 4,
+          "gem_minor": 2,
+          "gpt_minor": 0,
+          "gem_fail": 0,
+          "gpt_fail": 0
+        },
+        "turnaround": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 1,
+          "gpt_pass": 2,
+          "gem_minor": 3,
+          "gpt_minor": 2,
+          "gem_fail": 0,
+          "gpt_fail": 0
+        }
+      }
+    },
+    {
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "retail_cr_per_fr": 30,
+      "attempted": 12,
+      "succeeded": 12,
+      "safety_blocked": 0,
+      "budget_rejected": 0,
+      "tech_failed": 0,
+      "rated_both": 12,
+      "dual_pass": 2,
+      "dual_pass_rate": 0.167,
+      "disagreements": 5,
+      "gemini_verdicts": {
+        "Minor Drift": 6,
+        "Pass": 6
+      },
+      "gpt_verdicts": {
+        "Pass": 3,
+        "Minor Drift": 6,
+        "Fail": 3
+      },
+      "geom_portrait_mean_100": 95.2,
+      "geom_portrait_n": 4,
+      "geom_portrait_na_or_steep": 0,
+      "by_task": {
+        "expressions": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 1,
+          "gem_pass": 2,
+          "gpt_pass": 2,
+          "gem_minor": 2,
+          "gpt_minor": 1,
+          "gem_fail": 0,
+          "gpt_fail": 1
+        },
+        "outfit_scene": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 1,
+          "gem_pass": 1,
+          "gpt_pass": 1,
+          "gem_minor": 3,
+          "gpt_minor": 3,
+          "gem_fail": 0,
+          "gpt_fail": 0
+        },
+        "turnaround": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 3,
+          "gpt_pass": 0,
+          "gem_minor": 1,
+          "gpt_minor": 2,
+          "gem_fail": 0,
+          "gpt_fail": 2
+        }
+      }
+    },
+    {
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "retail_cr_per_fr": 15,
+      "attempted": 12,
+      "succeeded": 12,
+      "safety_blocked": 0,
+      "budget_rejected": 0,
+      "tech_failed": 0,
+      "rated_both": 12,
+      "dual_pass": 6,
+      "dual_pass_rate": 0.5,
+      "disagreements": 5,
+      "gemini_verdicts": {
+        "Pass": 9,
+        "Minor Drift": 3
+      },
+      "gpt_verdicts": {
+        "Pass": 7,
+        "Fail": 3,
+        "Minor Drift": 2
+      },
+      "geom_portrait_mean_100": 98.5,
+      "geom_portrait_n": 4,
+      "geom_portrait_na_or_steep": 0,
+      "by_task": {
+        "expressions": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 2,
+          "gem_pass": 3,
+          "gpt_pass": 2,
+          "gem_minor": 1,
+          "gpt_minor": 1,
+          "gem_fail": 0,
+          "gpt_fail": 1
+        },
+        "outfit_scene": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 4,
+          "gem_pass": 4,
+          "gpt_pass": 4,
+          "gem_minor": 0,
+          "gpt_minor": 0,
+          "gem_fail": 0,
+          "gpt_fail": 0
+        },
+        "turnaround": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 2,
+          "gpt_pass": 1,
+          "gem_minor": 2,
+          "gpt_minor": 1,
+          "gem_fail": 0,
+          "gpt_fail": 2
+        }
+      }
+    },
+    {
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "retail_cr_per_fr": 15,
+      "attempted": 12,
+      "succeeded": 12,
+      "safety_blocked": 0,
+      "budget_rejected": 0,
+      "tech_failed": 0,
+      "rated_both": 12,
+      "dual_pass": 2,
+      "dual_pass_rate": 0.167,
+      "disagreements": 5,
+      "gemini_verdicts": {
+        "Minor Drift": 6,
+        "Pass": 6
+      },
+      "gpt_verdicts": {
+        "Minor Drift": 8,
+        "Fail": 2,
+        "Pass": 2
+      },
+      "geom_portrait_mean_100": 90.2,
+      "geom_portrait_n": 4,
+      "geom_portrait_na_or_steep": 0,
+      "by_task": {
+        "expressions": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 1,
+          "gem_pass": 3,
+          "gpt_pass": 1,
+          "gem_minor": 1,
+          "gpt_minor": 2,
+          "gem_fail": 0,
+          "gpt_fail": 1
+        },
+        "outfit_scene": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 0,
+          "gem_pass": 2,
+          "gpt_pass": 0,
+          "gem_minor": 2,
+          "gpt_minor": 4,
+          "gem_fail": 0,
+          "gpt_fail": 0
+        },
+        "turnaround": {
+          "attempted": 4,
+          "succeeded": 4,
+          "dual_pass": 1,
+          "gem_pass": 1,
+          "gpt_pass": 1,
+          "gem_minor": 3,
+          "gpt_minor": 2,
+          "gem_fail": 0,
+          "gpt_fail": 1
+        }
+      }
+    }
+  ],
+  "stage2_summary": {
+    "shared_f1_count": 8,
+    "paired_f2_f3": {
+      "A_anchor": {
+        "outcome:succeeded": 16,
+        "minor_or_mixed": 10,
+        "dual_pass": 6
+      },
+      "B_chained": {
+        "outcome:succeeded": 16,
+        "dual_pass": 8,
+        "minor_or_mixed": 8
+      }
+    },
+    "geom_mean_f2_f3": {
+      "A_anchor": 91.6,
+      "B_chained": 87.5
+    },
+    "geom_n_f2_f3": {
+      "A_anchor": 14,
+      "B_chained": 12
+    },
+    "rated_both_f2_f3": 32,
+    "disagreements_f2_f3": 4,
+    "trajectories_frames": [
+      {
+        "round": 1,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "dusk_street",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 98.0,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 98.4,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 98.1,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 86.1,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 80.2,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "dusk_street",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 92.7,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 97.0,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 93.0,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 81.2,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 81.5,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "dusk_street",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 99.2,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 99.5,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 98.5,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 90.0,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 88.5,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 1,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "dusk_street",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 89.3,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 88.4,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "rooftop_breeze",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 88.5,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": null,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 1,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 81.0,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "rooftop_breeze",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 98.6,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 82.2,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 82.9,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 98.7,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "arthur",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 83.0,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "rooftop_breeze",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 97.5,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 87.7,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": null,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 96.5,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "arthur",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": null,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "rooftop_breeze",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 99.4,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 88.1,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 87.5,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 98.5,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "hana",
+        "model": "GPT Image 2.6 Flare",
+        "outcome": "succeeded",
+        "geom_score": 87.7,
+        "gemini_overall": "Pass",
+        "gpt_overall": "Pass"
+      },
+      {
+        "round": 2,
+        "arm": "shared",
+        "frame": 1,
+        "scene": "rooftop_breeze",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 90.2,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": null,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 2,
+        "scene": "night_alley",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": null,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "A_anchor",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": 90.4,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      },
+      {
+        "round": 2,
+        "arm": "B_chained",
+        "frame": 3,
+        "scene": "dusk_street",
+        "char": "hana",
+        "model": "Nano Banana 2.1",
+        "outcome": "succeeded",
+        "geom_score": null,
+        "gemini_overall": "Minor Drift",
+        "gpt_overall": "Minor Drift"
+      }
+    ]
+  },
+  "items": [
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Standout 3x2 expressions including hand-on-chin thoughtful; locked face, glasses, silver temples, beard, and olive shirt.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The chin-rest gesture reads as thoughtful, and the frames, beard, and silver temples carry through."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Accurate face, glasses, silver temples, and shirt; thoughtful panel reads as mild tilted smile facing camera.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six distinct expressions retain the anchor's brow, frames, beard, and silver temples."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Strong identity, glasses, and outfit; neutral, warm smile, and thoughtful panels read too similarly.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Black rectangular frames, silver temples, and beard remain consistent across six expressions."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Strong likeness, glasses, and shirt; thoughtful panel is a subtle head-tilt smirk looking toward camera.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six distinct expressions preserve the anchor's rectangular frames, beard, and silver temples."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "arthur",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Strong likeness, glasses, and outfit; thoughtful panel closely duplicates warm closed-mouth smile.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The frames are slightly rounder at the corners and the beard is more closely trimmed."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 98.1,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "高度一致：卷发与银鬓、粗哑光黑方框眼镜、饱满脸颊笑纹、鼻型及胡茬花白分布近乎 1:1；深蓝羊毛西装+白衬衫无领带，街景冷暖光融洽自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Brows, rectangular frames, silver temples and beard agree with the anchor."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 92.9,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发际线与银鬓保留良好，但脸型略瘦削、神态收敛偏严肃，鼻尖略尖，且眼镜框下缘与鼻梁处明显比锚点粗黑框略细。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Hairline sits higher and the beard is tighter around the cheeks."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 98.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "人物身份几乎1:1锁死，眼镜、银鬓、胡茬与微笑一致；但面部额头与左鬓保留了锚点较强的晴天暖高光，与背后阴凉柔和的欧洲石板街天光略有轻微割裂和贴图感。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The thick frames, silver temples, and beard match, with the requested outfit and dusk setting."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 89.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "镜腿泛棕褐玳瑁色且下框略变细，脸型与下颌偏瘦削，发顶略平短，神态偏严肃；深蓝西装+白衬衫无领带，暖金晚街光影融合出色。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Flatter swept-back hair and a slightly tighter beard along the cheeks."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "arthur",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 86.4,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "额头显得更高更宽，发卷变短且银鬓分布变化，鼻梁略扁宽，神情偏沉闷且脸部略显老成/疏离；深蓝西装+白衬衫无领带，傍晚街景融合自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The lower face is slightly more tapered, with less fullness around the cheeks."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Strong silver-temple, glasses, and beard lock; consistent khaki chinos and olive overshirt with even alignment.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Fail",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gpt_note": "Both profiles face right; curls look tighter and the rear head turns slightly right."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Seamless background, locked silver temples and glasses, consistent olive overshirt and dark trousers.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The lower face reads longer and the beard is less full across the cheeks."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Good likeness and consistent outfit; profile figures sit slightly lower than front and back baseline.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Silver temples, rectangular glasses and beard match; outfit and shoe baseline are consistent."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Silver temples, glasses, and beard locked across views; clean seamless background and consistent overshirt.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Fail",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Side views swap positions; the frontal face is slightly longer and narrower."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "arthur",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Minor Drift",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Strong likeness and glasses lock; front shows pushed-up rolled cuffs while back shows straight sleeves.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Fail",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Both profiles face left; the jaw is narrower and the cheek beard less full."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Distinct six expressions, locked East Asian identity, hoop earrings, olive jacket, and cohesive lighting.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six expressive panels retain the silver hoops, bob, and facial proportions."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Exact 3x2 grid, distinct expressions including thoughtful glance, locked face, hoops, and olive jacket.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Thoughtful resembles the smile panel, and serious is only subtly different from neutral."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Faithful face, hoops, and outfit; thoughtful panel stays upright and reads close to warm smile.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The thoughtful panel reads nearly the same as the closed-mouth smile."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Complete 3x2 grid, distinct expressions including side-glance thoughtful, faithful likeness, hoops, and olive jacket.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six readable expressions preserve the bob, silver hoops, and facial proportions."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "hana",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Exact 3x2 grid, distinct expressions including thoughtful glance, locked face, hoops, and olive jacket.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six distinct expressions preserve the bob, small hoops, and facial proportions."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 98.6,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "五官、脸型、发色、波波头与微笑几乎1:1还原，双耳小银圈均保留（画面右耳环隐约可见弧光）；深蓝西装+白衬衫无领带规范；暖黄路灯逆光融合自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The bob and both hoops carry through into a coherent dusk portrait with the requested outfit."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 91.9,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "双耳小银圈耳环全部丢失，发色明显偏深近黑，笑容与颊部略微变化；深蓝西装+白衬衫无领带，傍晚街道散景与冷暖肤色融洽。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The lower face appears slightly narrower, with a more tapered chin."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 93.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发色偏暗深棕略贴服，下颌略宽且法令纹与眼袋略显明显，整体比锚点略显成熟几岁，口唇与眉眼弧度也有轻微偏移（左耳银耳环在）。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Eye spacing, cheeks and visible hoop match; storefront lights support the dusk scene."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 94.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发色明显偏乌黑且更顺直贴服，脸型略瘦、嘴唇微抿偏严肃，整体略显成熟；左耳银耳环极淡不明显，存在轻度身份漂移。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Sharper lower jaw and higher brow arch; both small hoops remain visible."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "hana",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 92.9,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "阴天冷调下发色略显暗棕但五官、眼型眉骨、柔和圆颊、微笑弧度及左耳银色圈形耳环均高度吻合锚点；深蓝羊毛西装+白衬衫无领带，融合自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Cheeks taper more sharply into the chin; the visible hoop and bob remain."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Minor Drift",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Jacket drifted from epaulet field jacket to shorter trucker style; hoops missing in exposed profiles.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Bob and hoops read clearly; cropped jacket, wide trousers and shoe baseline stay consistent."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Clean turnaround and faithful epaulet field jacket; small silver hoop earrings missing in exposed profiles.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Complete views with matching bob, hoops, olive jacket and brown boots."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Strong facial likeness and faithful field jacket; sharp panel seams, baseline shift, hoops absent in profiles.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Eye spacing, nose and bob agree with the anchor; brown boots match across views."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Minor Drift",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Inner tee looks grey-beige, earrings missing, visible stitched panel seams, and uneven foot baseline.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Cheeks and chin are more angular; jacket, trousers and boots remain consistent."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "hana",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Minor Drift",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Adds beige overshirt layer absent at anchor collar, hidden in back; hoops missing in profiles.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Slightly slimmer cheeks; the olive jacket and tall lace-up boots stay consistent."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "marcus",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Strong identity and thoughtful/surprised poses; top-left neutral and top-middle smile look overly similar.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six clear expressions, with slightly narrower cheeks and a more youthful lower face."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Clean 3x2 grid and locked face; thoughtful panel reads like mild smile; navy blazer differs from anchor.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Slightly slimmer lower face and more compact curls, with six distinct expressions."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Strong identity and consistent blazer outfit; thoughtful panel reads as slight smile facing camera.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The thoughtful panel looks close to neutral, with only a slight change in gaze and mouth."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Minor Drift",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Clean 3x2 grid and locked face; thoughtful panel reads like mild smirk; navy blazer differs from anchor.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six distinct expressions, with slightly leaner cheeks and a longer-looking nose."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "marcus",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Six clearly differentiated expressions including side-glancing thoughtful; strong identity; consistent navy blazer/white tee.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The jaw looks slightly slimmer and the stubble lighter than in the anchor."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "marcus",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 99.0,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "微卷黑发、眉眼、鼻翼、胡茬、脸型与灿烂微笑几乎1:1锁死；深蓝西装+白衬衫无领带；暖金街灯逆光发丝与柔和面光融合出色。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The brow, curls, stubble pattern, and smile carry through under coherent dusk lighting."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 94.5,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "头发卷度明显变紧变卷，下颌略瘦削，眉毛略粗深，微笑幅度和鼻翼形态微变；深蓝西装+白衬衫无领带，傍晚街景光影融合自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Tighter curls and a slightly more angular jaw in the dusk street portrait."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 98.7,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "微卷黑发、浓眉、眼距、鼻型、胡茬、肤色与温暖微笑均高度贴合锚点；深蓝西装+白衬衫无领带，阴天欧洲街景与右侧暖灯补光融洽真实。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Brow, curls, stubble, and jaw match in the navy-suit dusk portrait."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 97.8,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发卷明显更紧碎，下颌略瘦削尖窄，眉毛偏粗压低，微笑收敛且鼻型略变；深蓝西装+白衬衫无领带，晚间街景暖调散景融洽。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Tighter curls and slightly leaner cheeks in the dusk street portrait."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "marcus",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 91.3,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "卷发与胡茬大体相符，但脸型明显偏瘦窄柔和、下颌与鼻尖略显秀气变年轻，笑容收紧，按严格标准判定轻度身份漂移。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Lower jaw is slightly narrower and the cheek stubble is lighter."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "marcus",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Clean seamless white background, accurate curly hair and beard across views, level baseline.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Tighter curls and fuller stubble; four complete views and matching dark boots."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Accurate identity across four angles, consistent charcoal trousers and blazer, clean baseline and backdrop.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The chin is narrower and the cheek stubble looks lighter."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Strong likeness and outfit consistency; subtle vertical background tone seam between profile and back panels.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Slightly slimmer lower face; four complete views and matching brown lace-ups."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "marcus",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Seamless background, accurate face and hair across angles, consistent blazer and khaki chinos.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Flatter hair and a narrower mouth; four full views with consistent navy jacket and tan trousers."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "marcus",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Clean seamless background, accurate face and curls across angles, consistent blazer and khaki chinos.",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Brows, curls and stubble match; navy jacket, tan trousers and brown shoes agree across views."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "maya",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Expressive 3x2 gouache grid; preserves hand-painted texture, Maya identity, glasses, freckles, and knit outfit.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Fail",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The scarf remains, and the lower face is a little more tapered."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Fail",
+      "gemini_scores": {
+        "structure": "Fail",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Wrong 3x3 layout with 9 panels repeating bottom row; Maya gouache style and likeness remain strong.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Fail",
+        "identity": "Pass",
+        "outfit_style": "Fail",
+        "coherence": "Minor Drift"
+      },
+      "gpt_note": "Nine cells repeat the lower expressions at a different scale, and the scarf remains."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Complete 3x2 gouache sheet; all six expressions distinct with locked Maya face, freckles, glasses, and scarf.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Fail",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Six clear gouache expressions retain the glasses and freckles, but the scarf remains."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Clean 3x2 gouache style; six distinct expressions, slightly fierce determined brow, locked Maya features and outfit.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Fail",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Round glasses, freckles, and gouache texture carry through, but the scarf remains."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "maya",
+      "task": "expressions",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Crisp 3x2 gouache sheet; six lively distinct expressions with locked Maya freckles, glasses, hair, and scarf.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Fail",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The scarf remains, with slightly thinner frames and a narrower lower face."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "maya",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 98.4,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Maya 高度还原：红褐波浪卷发、圆框玳瑁眼镜、鼻颊雀斑与温柔微笑完全一致；已按要求去掉红围巾露深蓝羊毛西装翻领+白衬衫无领带，水粉手绘质感前后统一。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Copper waves, freckles and round frames match; scarf removed and gouache retained."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 99.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Minor Drift",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Maya 头发明显变短变蓬松（齐下颌短发，锚点过肩），眼睛略更大更圆偏卡通化；外套偏中牛仔/灰蓝色彩铅排线感，而非深蓝羊毛质感，线条也略偏硬朗插画。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Round tortoiseshell frames and freckles match; scarf removed and painted dusk setting reads clearly."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 99.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Maya水粉手绘风格完整保持，红围巾已按要求干净去除并露出深蓝西装翻领与白衬衫（无领带）；圆框玳瑁眼镜、雀斑、卷发与五官完全锁定，暖色街景笔触与光影融洽。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Freckles and tortoiseshell frames carry through into the scarf-free gouache dusk portrait."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 99.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Maya水粉质感、圆框玳瑁眼镜、雀斑、红棕卷发与五官高度锁定；红围巾干净去除，深蓝西装+白衬衫无领带规范；两侧暖色橱窗对应双侧轮廓高光，整体融洽。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Scarf-free gouache portrait preserves the freckles and round frames, with warm street lighting."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "maya",
+      "task": "outfit_scene",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": 90.2,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Maya 高度还原：红褐蓬松卷发长度卷度、圆框玳瑁眼镜、雀斑与温柔微笑几乎 1:1；去掉红围巾露深蓝羊毛西装翻领+白衬衫无领带，水粉手绘质感与傍晚街景统一融洽。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Cheek freckles are substantially softened; the scarf is removed and the scene stays painted."
+    },
+    {
+      "stage": 1,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "maya",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Minor Drift",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Soft gouache style matches anchor; rear view adds hanging scarf tail contradicting clean profile backs.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Fail",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Both profiles face right; round glasses, copper waves and knit outfit remain consistent."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Minor Drift",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Great gouache style and likeness; rear view adds hanging scarf tail contradicting both side profiles.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Minor Drift",
+        "coherence": "Minor Drift"
+      },
+      "gpt_note": "Slightly narrower chin; a long rear scarf end appears only in the rear view."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana 3",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Warm gouache style preserved; scarf, rolled cuffs, and lace-up boots stay logically consistent across views.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Freckles are subdued; the cardigan cables, trouser cuffs and lace-up boots are consistent."
+    },
+    {
+      "stage": 1,
+      "model": "Nano Banana Pro",
+      "vendor": "Google",
+      "character": "maya",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "Faithful gouache style, glasses, freckles, and knitwear; consistent scarf wrap and level ground line.",
+      "gpt_overall": "Fail",
+      "gpt_scores": {
+        "structure": "Fail",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Side views swap positions; the eyes look smaller within the round frames."
+    },
+    {
+      "stage": 1,
+      "model": "Seedream 5.5",
+      "vendor": "ByteDance",
+      "character": "maya",
+      "task": "turnaround",
+      "arm": null,
+      "frame": null,
+      "round": null,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": null,
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "Strong gouache style and likeness; four distinct mismatched background panel seams and slight baseline shift.",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Minor Drift",
+        "coherence": "Minor Drift"
+      },
+      "gpt_note": "Rims are slightly thinner; the trailing scarf end visible from both sides disappears from the back."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 98.4,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "人物五官、黑框眼镜、银鬓卷发与胡茬高度锁死；但画面左侧天台城市天际线背景明显串入了锚点的橄榄树枝叶，且面部采光略显日间拼贴感。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The beard, rectangular frames, and silver temples match in a coherent rooftop portrait."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 86.1,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "3/4视角高度还原锚点，脸部丰满度、银鬓卷发、胡茬分布与粗黑框矩形眼镜框形均非常稳定；深蓝西装+白衬衫无领带，雨夜咖啡馆光线与衣物雨点质感真实。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The sideward glance retains thick rectangular frames, silver temples, and the anchor's beard."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 98.1,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "脸型、银鬓卷发、黑框矩形眼镜粗细与框形、胡茬及神态几乎1:1锁死；深蓝羊毛西装+敞领白衬衫规范；无橄榄树背景串入，夕阳逆光轮廓与背景天际线基本融洽。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Silver temples, rectangular frames, and beard match in a naturally lit rooftop portrait."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 80.2,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "3/4侧脸重摆姿态仍高度神似，银鬓卷发、灰白胡茬、黑框矩形眼镜粗细与框形、神态均保持稳定；深蓝西装+白衬衫无领带，雨天咖啡馆肩部微湿与冷暖光影非常自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The turned pose retains the heavy frames, beard, and silver temples under coherent rain lighting."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 98.0,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "人物五官、黑框矩形眼镜、银鬓卷发与胡茬1:1锁定；深蓝西装+白衬衫无领带；背景暖色街灯与面部及肩部暖调光照基本协调自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The glasses, beard line, and silver temples closely match in a navy suit."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 97.0,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "非常精准的锚点复刻（明显优于同场景 B064）：卷发银鬓、粗哑光黑方框眼镜厚度与框形、圆润脸颊笑纹、胡茬花白分布完全锁死；服装与日落天台光影自然融合。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Hair is slicker with less curl volume around the temples."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 81.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "远景3/4构图下人物脸型与体格明显偏瘦，头发偏短蓬松度不足，眼镜存在感略显缩小偏细，神情偏严肃；深蓝西装+白衬衫无领带，雨夜咖啡馆光影真实。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The frames appear finer and the beard less full along the jaw."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 93.0,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "脸型略瘦、下颌略收窄，嘴角收敛偏严肃；眼镜框下缘与右侧镜架在暖光下显略细略偏棕，不及锚点粗哑光黑框厚实；胡茬银鬓保留较好。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Hair is swept higher and the beard looks sharper along the cheeks."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 81.5,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "与 B079 类似漂移：头顶卷发明显扁平偏暗后梳，眼镜框明显偏细，面部略瘦且神态偏冷峻严肃，存在轻度身份偏移；构图略宽但单人完整。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Hair is combed flatter and the rectangular rims are finer."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 92.7,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "骨相、粗黑框矩形眼镜、银鬓卷发、胡茬与脸型高度锁死（表情较锚点略收敛）；深蓝西装+白衬衫无领带，阴天湿街冷暖漫射光平衡自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "More swept-back hair and a slightly narrower lower face than the anchor."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 99.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "身份几乎1:1锁定，五官、发色、波波头、微笑与双耳小银圈耳环全部清晰保留；深蓝西装+白衬衫无领带，天台黄金逆光与发丝边缘非常自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Both hoops and the anchor's facial proportions carry through in balanced rooftop lighting."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 90.0,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "3/4侧脸高度还原锚点，深棕波波头发色一致，眉眼、鼻型、颊部丰满度与温和微笑稳定，且朝向镜头一侧的小银圈耳环清晰保留；雨夜咖啡馆光影极自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Bob, hoops, and cheek detail remain visible, with consistent rainy street lighting."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 98.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "五官比例、柔和圆颊、微笑弧度、暖深棕波波头及右耳银色圈形耳环均与锚点高度一致；深蓝羊毛西装+白衬衫无领带，夕阳逆光融合自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Eye spacing, cheek shape and both hoops match; navy suit and white shirt read clearly."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 88.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "高度锁死：眼型眉骨、柔润圆颊、鼻尖与温和微笑、暖深棕波波头及左耳银色圈形耳环全部一致；深蓝羊毛西装+白衬衫无领带（肩带细节自然不违和），光影融合佳。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Cheek mark, face shape and hoop match; the shoulder strap sits naturally."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 99.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "五官与发式高度一致，左侧（画面左）小银圈耳环清晰，但右侧耳环在锚点可见处消失/被暗发遮没，按严标准记身份轻漂。肩带小细节不影响深蓝西装+白衬衫无领带规范。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Bob, hoops, and facial proportions match, with a navy suit and open white collar."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 88.4,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "对比同场景 B059：发色明显偏乌黑且略凌乱，脸型下颌略收瘦偏尖，眼神略微收窄显成熟，左耳耳环仅见微弱反光不清晰。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The lower cheeks are slightly slimmer; the bob and visible hoop carry through."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": "steep_angle",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发色偏乌黑且别在耳后，脸颊消瘦、下颌尖削，鼻梁与神态偏冷峻，明显未见锚点圆环耳环（仅极小反光点/缺失）。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The lower face is slimmer and the lip contour tighter; navy suit stays on brief."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 88.5,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发色明显偏乌黑且扁平凌乱，脸颊消瘦、下颌更棱角分明，神态严肃偏疲惫显老，未见明显银色圈形耳环（对比同场景 B059 偏移明显）。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The chin and cheek contour look narrower; the visible hoop is retained."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 81.0,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "耳环未保留，脸型明显变瘦、下颌变尖，鼻梁更挺，发色更黑且略长，整体有明显漂移（仍可辨认轮廓类型）；深蓝西装+白衬衫规范，雨夜咖啡馆氛围与光影很真实。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Minor Drift",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Wide framing gives visible diners more prominence, and the subject's cheeks appear slightly slimmer."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 1,
+      "outcome": "succeeded",
+      "geom_score_100": 89.3,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "下颌与脸颊略瘦削偏硬朗，神态更严肃，发色明显偏乌黑（锚点为暖深棕），未见标志性银色圈形耳环（右耳被遮或缺失，左耳未露）。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Slightly narrower cheeks and tighter lips; dark bob and visible hoop remain."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 82.2,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "3/4侧脸角度仍高度锁死锚点身份：卷发银鬓、粗黑方框眼镜、笑纹与鼻宽、胡茬花白分布完全一致；深蓝西装微带雨点，咖啡馆暖冷光融合极自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Thick rectangular frames, silver temples and beard match; rain lighting is coherent."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 98.7,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "五官、眼镜、银鬓与胡茬高度锁死；但人物正面额头与镜片高光偏亮偏冷白（接近锚点日间补光），与身后昏暗蓝调的黄昏湿街反差偏大，略带贴入感。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Thick frames, beard shape, and silver temples carry through under warm street lighting."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 82.9,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "3/4 侧脸高度锁死身份：卷发银鬓、粗黑方框眼镜比例厚实、饱满微笑眼纹、鼻宽与胡茬花白分布完全一致；深蓝西装微带雨珠，咖啡窗暖光融合极佳。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Rectangular glasses, silver temples and beard remain consistent in the turned portrait."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 83.0,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "3/4侧脸高度还原，粗黑框矩形眼镜、银鬓卷发、胡茬与爽朗笑容均与锚点相符（发量略蓬松、下巴高光胡须微亮属于自然光线范围）；雨夜咖啡馆冷暖光影融洽。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Thick rectangular frames and silver temples carry through, with coherent warm storefront light."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "arthur",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 98.6,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Minor Drift"
+      },
+      "gemini_note": "人物五官、黑框眼镜、银鬓卷发与胡茬高度锁死；但画面左侧天台背景直接串入锚点砖墙院子里的橄榄树与陶盆，且发缘与面部采光略显合成贴图感。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Glasses, beard, and silver temples remain close to the anchor in the rooftop portrait."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 87.7,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "脸型偏瘦、下颌略尖，头发略平短且银鬓卷度弱化，眼镜在画面中显得略小偏细，胡茬偏薄；深蓝西装+白衬衫无领带，蓝调雨夜咖啡馆光影自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The frames look slightly smaller and finer, and the side-swept hair lies flatter."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 96.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "骨相、眼距、鼻梁、银鬓卷发、粗黑框矩形眼镜与胡茬完全锁定（表情略收敛属于正常微调）；深蓝西装+白衬衫无领带，阴天冷调石板街与面部漫射光协调自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The hair is swept flatter and the lower face appears slightly longer."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": "steep_angle",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "头顶发量明显变扁平偏暗且向后梳（失去锚点蓬松卷发）；镜框明显变细变轻；脸型偏清瘦严肃、鼻梁显长，存在清晰轻度身份漂移。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Frames look thinner and the hair lies flatter and farther back."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": "steep_angle",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "与 B079/B083 同类偏移：头顶卷发明显扁平偏暗后梳，眼镜框明显变细，脸型清瘦略显老成严肃；袖部在冷光下略偏钴蓝但整体仍属深蓝西装，融合自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The eyeglass rims are thinner and the hair is swept flatter."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "arthur",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 97.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "身份、银鬓卷发、黑框矩形眼镜粗细与框形、胡茬完全锁定；深蓝西装+白衬衫无领带；左侧逆光金边与发丝、肩线衔接自然，背景未见明显陶盆串入。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The chin is slightly more tapered and the beard lighter than in the anchor."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 88.1,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "高度一致：柔和圆颊、眉眼鼻唇比例与温柔微笑、暖深棕波波头及左耳银色圈形耳环均准确锁死；深蓝羊毛西装+白衬衫无领带，雨夜咖啡窗氛围自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Bob, cheek mark, smile and visible hoop match; navy suit and white shirt are clear."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 98.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "极佳还原：五官比例、柔和脸型、暖深棕波波头与双耳银色圈形耳环均精准保留；深蓝羊毛西装+白衬衫无领带，金色逆光与街景虚化融合自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Face proportions and both hoops match; the rim light follows the storefront lighting."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 87.5,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "高度还原：眼型眉骨、柔润圆颊、鼻尖与温和微笑、暖深棕波波头及左耳银色圈形耳环均准确锁死；深蓝羊毛西装+白衬衫，雨夜咖啡窗光影极自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Bob, cheek mark and visible hoop match; the turned pose reads naturally."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 87.7,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "高度一致：柔和脸型、微笑神韵、暖深棕波波头层次与左耳银色圈形耳环均精准保留；深蓝羊毛西装+白衬衫无领带，街景暖光轮廓光自然融洽。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Cheek mark, lip shape, dark bob and visible hoop carry through."
+    },
+    {
+      "stage": 2,
+      "model": "GPT Image 2.6 Flare",
+      "vendor": "OpenAI",
+      "character": "hana",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 99.4,
+      "geom_status": "ok",
+      "gemini_overall": "Pass",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "五官、发色、波波头、微笑与双耳小银圈耳环全部清晰保留；深蓝西装+白衬衫无领带；天台侧逆风发丝与暖金天光融合极其自然。",
+      "gpt_overall": "Pass",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Pass",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The bob, both silver hoops, and facial proportions carry through in a naturally lit portrait."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "A_anchor",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": "steep_angle",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "面向镜头一侧耳朵明显丢失小银圈耳环，发色偏黑且别在耳后，侧脸轮廓与下颌偏瘦偏小，鼻尖略变；深蓝西装+白衬衫无领带，蓝调雨夜咖啡馆光影非常自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Minor Drift",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Wide framing makes diners more prominent, and the subject's lower face appears slightly more angular."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "A_anchor",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 90.4,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "双耳小银圈耳环全部丢失，发色明显偏黑且发尾略微凌乱微卷，表情严肃无笑意，脸颊偏平瘦；深蓝西装+白衬衫无领带，雨天街景光影协调自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The lower face is slightly narrower and the bob ends flare outward."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f2",
+      "arm": "B_chained",
+      "frame": 2,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": "steep_angle",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发色明显偏乌黑贴耳，脸型更瘦削硬朗，神情偏冷峻成熟，鼻梁略显窄挺，左耳未见锚点标志性银色圈形耳环。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The cheeks and jaw look slimmer, with a more compact mouth."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f3",
+      "arm": "B_chained",
+      "frame": 3,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": null,
+      "geom_status": "steep_angle",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "发色明显变为乌黑且贴耳扁平，下颌与鼻型略显狭长硬朗，眼神神态偏成熟冷峻；左耳仅见极微弱小亮点，整体身份特征较锚点有明显轻度偏移。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "Cheeks look slimmer and the bob falls straighter; the visible hoop is retained."
+    },
+    {
+      "stage": 2,
+      "model": "Nano Banana 2.1",
+      "vendor": "Google",
+      "character": "hana",
+      "task": "drift_f1",
+      "arm": "shared",
+      "frame": 1,
+      "round": 2,
+      "outcome": "succeeded",
+      "geom_score_100": 90.2,
+      "geom_status": "ok",
+      "gemini_overall": "Minor Drift",
+      "gemini_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gemini_note": "双耳小银圈耳环全部丢失，脸型与下颌明显略瘦，发色偏深近黑，眉眼略变；深蓝西装+白衬衫规范，天台黄金逆光真实自然。",
+      "gpt_overall": "Minor Drift",
+      "gpt_scores": {
+        "structure": "Pass",
+        "identity": "Minor Drift",
+        "outfit_style": "Pass",
+        "coherence": "Pass"
+      },
+      "gpt_note": "The chin and lower cheeks appear slightly slimmer in the rooftop portrait."
+    }
+  ],
+  "verified_handoff_audit": {
+    "audit_notes": [
+      "Full 20/20 turnaround inspection uncovered a family-level spatial flip failure: GPT Image 2.6 Flare (0/4) and Seedream 5.5 (0/4) duplicated the same profile direction twice (R/R or L/L), whereas all three Google Nano Banana models (12/12) produced two opposite side profiles (NB 2.1 & NB 3: L/R; NB Pro: R/L).",
+      "Full 20/20 expression sheet inspection confirmed 19/20 valid 3x2 grids; only Nano Banana 2.1 on Maya emitted a 3x3 grid repeating the middle row.",
+      "Correction log: Raw GPT blinded pass initially flagged 5 Maya expression sheets as Fail citing \"the scarf remains\"; however, the expression-sheet prompt explicitly kept Maya's brick-red scarf (removal applied only to outfit_scene). Raw blind records are preserved unchanged above; this correction is disclosed transparently.",
+      "Resolution variance note: At 1K request settings, GPT Image 2.6 Flare (low quality) returned mixed 1024x1024 and 1254x1254 pixels across runs; all other models returned 1024x1024 consistently."
+    ],
+    "by_model": {
+      "Nano Banana 2.1": {
+        "turnaround_opposite_profiles": "4/4",
+        "turnaround_duplicate_same_side_fail": 0,
+        "turnaround_pattern": "L/R",
+        "expressions_valid_3x2": "3/4"
+      },
+      "Nano Banana 3": {
+        "turnaround_opposite_profiles": "4/4",
+        "turnaround_duplicate_same_side_fail": 0,
+        "turnaround_pattern": "L/R",
+        "expressions_valid_3x2": "4/4"
+      },
+      "Nano Banana Pro": {
+        "turnaround_opposite_profiles": "4/4",
+        "turnaround_duplicate_same_side_fail": 0,
+        "turnaround_pattern": "R/L (reversed)",
+        "expressions_valid_3x2": "4/4"
+      },
+      "GPT Image 2.6 Flare": {
+        "turnaround_opposite_profiles": "0/4",
+        "turnaround_duplicate_same_side_fail": 4,
+        "turnaround_pattern": "Repeated same-side",
+        "expressions_valid_3x2": "4/4"
+      },
+      "Seedream 5.5": {
+        "turnaround_opposite_profiles": "0/4",
+        "turnaround_duplicate_same_side_fail": 4,
+        "turnaround_pattern": "Repeated same-side",
+        "expressions_valid_3x2": "4/4"
+      }
+    },
+    "turnaround_profile_matrix": [
+      {
+        "model": "Nano Banana 2.1",
+        "character": "marcus",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana 2.1",
+        "character": "hana",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana 2.1",
+        "character": "arthur",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana 2.1",
+        "character": "maya",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana 3",
+        "character": "marcus",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana 3",
+        "character": "hana",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana 3",
+        "character": "arthur",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana 3",
+        "character": "maya",
+        "side_order": "L/R",
+        "status": "opposite_ok"
+      },
+      {
+        "model": "Nano Banana Pro",
+        "character": "marcus",
+        "side_order": "R/L",
+        "status": "opposite_swapped"
+      },
+      {
+        "model": "Nano Banana Pro",
+        "character": "hana",
+        "side_order": "R/L",
+        "status": "opposite_swapped"
+      },
+      {
+        "model": "Nano Banana Pro",
+        "character": "arthur",
+        "side_order": "R/L",
+        "status": "opposite_swapped"
+      },
+      {
+        "model": "Nano Banana Pro",
+        "character": "maya",
+        "side_order": "R/L",
+        "status": "opposite_swapped"
+      },
+      {
+        "model": "GPT Image 2.6 Flare",
+        "character": "marcus",
+        "side_order": "R/R",
+        "status": "duplicate_fail"
+      },
+      {
+        "model": "GPT Image 2.6 Flare",
+        "character": "hana",
+        "side_order": "L/L",
+        "status": "duplicate_fail"
+      },
+      {
+        "model": "GPT Image 2.6 Flare",
+        "character": "arthur",
+        "side_order": "R/R",
+        "status": "duplicate_fail"
+      },
+      {
+        "model": "GPT Image 2.6 Flare",
+        "character": "maya",
+        "side_order": "R/R",
+        "status": "duplicate_fail"
+      },
+      {
+        "model": "Seedream 5.5",
+        "character": "marcus",
+        "side_order": "L/L",
+        "status": "duplicate_fail"
+      },
+      {
+        "model": "Seedream 5.5",
+        "character": "hana",
+        "side_order": "L/L",
+        "status": "duplicate_fail"
+      },
+      {
+        "model": "Seedream 5.5",
+        "character": "arthur",
+        "side_order": "L/L",
+        "status": "duplicate_fail"
+      },
+      {
+        "model": "Seedream 5.5",
+        "character": "maya",
+        "side_order": "L/L",
+        "status": "duplicate_fail"
+      }
+    ]
+  }
+}
